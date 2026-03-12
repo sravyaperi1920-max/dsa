@@ -1,0 +1,115 @@
+import java.util.*;
+
+// Patient class
+class Patient {
+    int id;
+    String name;
+    int severity;
+
+    Patient(int id, String name, int severity) {
+        this.id = id;
+        this.name = name;
+        this.severity = severity;
+    }
+
+    public String toString() {
+        return "Patient ID: " + id + " | Name: " + name + " | Severity: " + severity;
+    }
+}
+
+public class HospitalSystem {
+
+    static Scanner sc = new Scanner(System.in);
+
+    // Priority Queue for emergency
+    static PriorityQueue<Patient> triageQueue =
+            new PriorityQueue<>((a,b) -> b.severity - a.severity);
+
+    // Billing queue
+    static Queue<Patient> billingQueue = new LinkedList<>();
+
+
+    static void addPatient() {
+
+        System.out.print("Enter Patient ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Patient Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Severity (1-10): ");
+        int severity = sc.nextInt();
+
+        Patient p = new Patient(id,name,severity);
+
+        triageQueue.add(p);
+
+        System.out.println("Patient Added to Triage Queue");
+    }
+
+
+    static void treatPatient() {
+
+        if(triageQueue.isEmpty()) {
+            System.out.println("No patients waiting.");
+            return;
+        }
+
+        Patient p = triageQueue.poll();
+
+        System.out.println("Treating Patient: " + p.name);
+
+        billingQueue.add(p);
+    }
+
+
+    static void billing() {
+
+        if(billingQueue.isEmpty()) {
+            System.out.println("No billing pending.");
+            return;
+        }
+
+        Patient p = billingQueue.poll();
+
+        System.out.println("Billing completed for: " + p.name);
+    }
+
+
+    public static void main(String[] args) {
+
+        while(true) {
+
+            System.out.println("\n--- Hospital Triage System ---");
+            System.out.println("1. Add Patient");
+            System.out.println("2. Treat Patient");
+            System.out.println("3. Billing");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+
+            switch(choice) {
+
+                case 1:
+                    addPatient();
+                    break;
+
+                case 2:
+                    treatPatient();
+                    break;
+
+                case 3:
+                    billing();
+                    break;
+
+                case 4:
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+    }
+}
